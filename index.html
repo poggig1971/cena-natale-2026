@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Il mio posto · Cena di gala di Natale 2026</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Oswald:wght@300;400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b1f3a;--gold:#c9a15a;--gold2:#e2c285;--goldDk:#a67c2e;--cream:#f7f2e8;--ink:#1f2d45;--mute:#6b7280;--line:#e2d6bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:'Lato',system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+  .hero{position:relative;color:#fff;padding:18px 18px 44px;text-align:center;background:var(--navy) url(img/mauto.jpg) center/cover}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.78),rgba(11,31,58,.88))}
+  .hero>*{position:relative}
+  .logos{display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto 18px}
+  .logos img{height:30px;width:auto}.logos img.ance{height:24px}
+  .kicker{font-family:'Oswald',sans-serif;font-weight:300;letter-spacing:.4em;font-size:12px;color:var(--gold2)}
+  h1{margin:8px 0 0;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;color:var(--gold);font-size:36px;line-height:1.05}
+  .quando{margin-top:10px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.04em}
+  .goldline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .wrap{max-width:480px;margin:-26px auto 0;padding:0 16px 36px;position:relative}
+  .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 8px 28px rgba(11,31,58,.15)}
+  label{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--goldDk);text-transform:uppercase}
+  .riga{display:flex;gap:8px;margin-top:8px}
+  input{flex:1;min-width:0;font:700 19px 'Lato',sans-serif;padding:13px 14px;border-radius:10px;border:2px solid var(--line);outline:none}
+  input:focus{border-color:var(--gold)}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  button{border:0;border-radius:10px;background:var(--navy);color:var(--gold2);font:500 17px 'Oswald',sans-serif;letter-spacing:.12em;padding:0 18px;cursor:pointer}
+  button:disabled{opacity:.6}
+  .esiti{margin-top:14px}
+  .es{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffaf0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .es .nm{font-family:'Bodoni Moda',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);line-height:1.15}
+  .tvs{flex:none;display:flex;gap:6px}
+  .tv{flex:none;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:6px 10px;min-width:70px}
+  .tv span{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--gold2)}
+  .tv b{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:34px;line-height:1.05}
+  .tv.na b{font-size:15px;line-height:1.3;padding:6px 0}
+  .msg{color:var(--mute);text-align:center;padding:12px 6px}
+  .deco{text-align:center;margin-top:22px;font-family:'Oswald',sans-serif;letter-spacing:.3em;color:var(--goldDk);font-size:15px}
+  .deco img{display:block;margin:0 auto 6px;width:34px}
+  .nota{margin-top:10px;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="logos">
+    <img src="img/confind.png" alt="Confindustria Piemonte">
+    <img class="ance" src="img/ance.png" alt="ANCE Piemonte Valle d'Aosta">
+  </div>
+  <div class="kicker">CENA DI GALA DI NATALE</div>
+  <h1>Il Vostro Posto</h1>
+  <div class="quando">Lunedì 21 dicembre 2026 · MAUTO</div>
+</div>
+<div class="goldline"></div>
+<div class="wrap">
+  <div class="card">
+    <label for="q">Cognome (ed eventualmente nome)</label>
+    <form class="riga" id="f">
+      <input id="q" type="search" placeholder="es. Rossi" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+      <button type="submit" id="btn">CERCA</button>
+    </form>
+    <div class="esiti" id="esiti" aria-live="polite"></div>
+  </div>
+  <div class="deco"><img src="img/fiocco.png" alt="">BUONA SERATA!</div>
+  <div class="nota">Per qualsiasi necessità rivolgersi all'accoglienza all'ingresso.</div>
+</div>
+<script>
+/*
+ * La pagina interroga l'app Google Apps Script della cena (foglio «Tavoli»)
+ * senza inviare i cookie di Google: funziona anche sui telefoni con più
+ * account Google. Restituisce solo nome, tavolo e settore.
+ */
+var API = 'https://script.google.com/macros/s/AKfycbwBrF8CRrvHnaIwqWmXqUKCA53h-ChApO2bPwo_C6BTAXI-xHivgnoBJbvRUzDx8ajs/exec';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+  return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var el = document.getElementById('esiti'), btn = document.getElementById('btn');
+document.getElementById('f').onsubmit = function (e) {
+  e.preventDefault();
+  var inp = document.getElementById('q'), q = inp.value.trim();
+  if (q.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3) { el.innerHTML = '<div class="msg">Scrivere almeno tre lettere del cognome.</div>'; return; }
+  inp.blur(); btn.disabled = true;
+  el.innerHTML = '<div class="msg">Ricerca in corso…</div>';
+  fetch(API + '?api=tavolo&q=' + encodeURIComponent(q) + '&t=' + Date.now(), { credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (r) {
+      btn.disabled = false;
+      if (!r.esiti || !r.esiti.length) { el.innerHTML = '<div class="msg">Nessun ospite trovato. Verificare il cognome o rivolgersi all\'accoglienza.</div>'; return; }
+      var h = '';
+      r.esiti.forEach(function (x) {
+        h += '<div class="es"><div class="nm">' + esc(x.nome) + '</div>' +
+          (x.tavolo ? '<div class="tvs"><div class="tv"><span>TAVOLO</span><b>' + esc(x.tavolo) + '</b></div>' +
+                      (x.settore ? '<div class="tv"><span>SETTORE</span><b>' + esc(x.settore) + '</b></div>' : '') + '</div>'
+                    : '<div class="tv na"><span>TAVOLO</span><b>chiedere all\'accoglienza</b></div>') + '</div>';
+      });
+      if (r.troppi) h += '<div class="msg">Troppi risultati: aggiungere il nome per restringere la ricerca.</div>';
+      el.innerHTML = h;
+    })
+    .catch(function () { btn.disabled = false; el.innerHTML = '<div class="msg">Connessione non disponibile, riprovare.</div>'; });
+};
+</script>
+</body>
+</html>
