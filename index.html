@@ -30,13 +30,18 @@
   button{border:0;border-radius:10px;background:var(--navy);color:var(--gold2);font:500 17px 'Oswald',sans-serif;letter-spacing:.12em;padding:0 18px;cursor:pointer}
   button:disabled{opacity:.6}
   .esiti{margin-top:14px}
-  .es{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffaf0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .es{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffaf0}
   .es .nm{font-family:'Bodoni Moda',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);line-height:1.15}
-  .tvs{flex:none;display:flex;gap:6px}
+  .tvs{display:flex;gap:6px;margin-top:10px}
+  .tvs .tv{flex:1}
   .tv{flex:none;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:6px 10px;min-width:70px}
-  .tv span{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--gold2)}
+  .tv span{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--gold2)}
   .tv b{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:34px;line-height:1.05}
   .tv.na b{font-size:15px;line-height:1.3;padding:6px 0}
+  .tvs .tv.lato{flex:1.6}
+  .tv.lato b{font-size:19px;line-height:1.75;text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+  .lt{margin-top:8px;font-size:14px;color:var(--ink);text-align:center}
+  .lt b{color:var(--goldDk)}
   .msg{color:var(--mute);text-align:center;padding:12px 6px}
   .deco{text-align:center;margin-top:22px;font-family:'Oswald',sans-serif;letter-spacing:.3em;color:var(--goldDk);font-size:15px}
   .deco img{display:block;margin:0 auto 6px;width:34px}
@@ -70,7 +75,8 @@
 /*
  * La pagina interroga l'app Google Apps Script della cena (foglio «Tavoli»)
  * senza inviare i cookie di Google: funziona anche sui telefoni con più
- * account Google. Restituisce solo nome, tavolo e settore.
+ * account Google. Restituisce solo nome, tavolo, settore e lato del tavolo
+ * (sinistro / destro guardando il ledwall).
  */
 var API = 'https://script.google.com/macros/s/AKfycbwBrF8CRrvHnaIwqWmXqUKCA53h-ChApO2bPwo_C6BTAXI-xHivgnoBJbvRUzDx8ajs/exec';
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -91,8 +97,10 @@ document.getElementById('f').onsubmit = function (e) {
       r.esiti.forEach(function (x) {
         h += '<div class="es"><div class="nm">' + esc(x.nome) + '</div>' +
           (x.tavolo ? '<div class="tvs"><div class="tv"><span>TAVOLO</span><b>' + esc(x.tavolo) + '</b></div>' +
-                      (x.settore ? '<div class="tv"><span>SETTORE</span><b>' + esc(x.settore) + '</b></div>' : '') + '</div>'
-                    : '<div class="tv na"><span>TAVOLO</span><b>chiedere all\'accoglienza</b></div>') + '</div>';
+                      (x.settore ? '<div class="tv"><span>SETTORE</span><b>' + esc(x.settore) + '</b></div>' : '') +
+                      (x.lato ? '<div class="tv lato"><span>LATO</span><b>' + esc(x.lato) + '</b></div>' : '') + '</div>' +
+                      (x.lato ? '<div class="lt">Lato <b>' + esc(x.lato) + '</b> del tavolo, guardando il <b>ledwall</b></div>' : '')
+                    : '<div class="tvs"><div class="tv na"><span>TAVOLO</span><b>chiedere all\'accoglienza</b></div></div>') + '</div>';
       });
       if (r.troppi) h += '<div class="msg">Troppi risultati: aggiungere il nome per restringere la ricerca.</div>';
       el.innerHTML = h;
